@@ -25,11 +25,6 @@ Lisp programs from the command line or a REPL.
 #+end_example
 
 * Usage
-** Running from the Command Line (SBCL example)
-#+begin_src shell
-sbcl --script hello.lisp
-#+end_src
-
 ** Running from the REPL
 Start your Lisp REPL and load the file:
 
@@ -38,6 +33,16 @@ Start your Lisp REPL and load the file:
 (ql:quickload :hello-world)
 (hello-world:main)
 #+end_src
+
+** Running from the Command Line (SBCL example)
+#+begin_src shell
+sbcl --noinform --non-interactive \
+     --load ~/quicklisp/setup.lisp \
+     --eval "(ql:quickload :hello-world :silent t)" \
+     --eval "(hello-world:main)"
+#+end_src
+
+** Build and run
 
 * Output
 #+begin_example
