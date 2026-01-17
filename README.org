@@ -1,0 +1,48 @@
+#+TITLE: Hello World in Common Lisp
+#+AUTHOR: Alessandro Atanasio
+#+DATE: 2026-01-17
+#+OPTIONS: toc:nil
+
+
+* Overview
+This project is a minimal *Hello World* example written in Common Lisp.
+It is intended as a quick starting point for learning how to run Common
+Lisp programs from the command line or a REPL.
+
+* Requirements
+- A Common Lisp implementation, such as:
+  - SBCL
+  - ECL
+- Quicklisp (install quicklisp first)
+
+* Project Structure
+#+begin_example
+.
+├── hello-world.asd
+├── hello.lisp
+├── package.lisp
+└── README.org
+#+end_example
+
+* Usage
+** Running from the Command Line (SBCL example)
+#+begin_src shell
+sbcl --script hello.lisp
+#+end_src
+
+** Running from the REPL
+Start your Lisp REPL and load the file:
+
+#+begin_src lisp
+(load "~/quicklisp/setup.lisp")
+(ql:quickload :hello-world)
+(hello-world:main)
+#+end_src
+
+* Output
+#+begin_example
+Hello, World!
+#+end_example
+
+* License
+This project is released into the public domain or under the MIT License.
